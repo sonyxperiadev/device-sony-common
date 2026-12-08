@@ -3,6 +3,6 @@ service vendor.tad /odm/bin/tad /dev/block/bootdevice/by-name/TA 0,16
     class core
     user root
     group root system wakelock
-    socket tad stream 0660 system system
+    socket tad stream 0660 system vendor_sony_ta
     seclabel u:r:tad:s0
     shutdown critical
