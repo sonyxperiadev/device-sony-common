@@ -45,3 +45,6 @@ mode: 0755
 user: AID_ROOT
 group: AID_SHELL
 caps: 0
+
+[AID_VENDOR_SONY_TA]
+value: 2950
