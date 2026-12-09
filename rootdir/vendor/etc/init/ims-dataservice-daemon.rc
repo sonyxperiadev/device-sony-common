@@ -1,0 +1,7 @@
+service vendor.ims-dataservice-daemon /odm/bin/ims-dataservice-daemon
+    class main
+    user radio
+    group radio inet diag log
+
+on property:vendor.ims.DATA_DAEMON_STATUS=1
+    restart vendor.ims-dataservice-daemon

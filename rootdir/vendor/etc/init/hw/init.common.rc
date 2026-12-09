@@ -222,6 +222,11 @@ on boot
     chown radio radio /data/vendor/radio/copy_complete
     chmod 0660 /data/vendor/radio/copy_complete
 
+    # RIL copy prebuilt qcrilNr.db, libril-db restores it from here
+    copy /odm/etc/qcril_database/qcrilNr.db /data/vendor/radio/qcrilNr_prebuilt.db
+    chown radio radio /data/vendor/radio/qcrilNr_prebuilt.db
+    chmod 0660 /data/vendor/radio/qcrilNr_prebuilt.db
+
     # File flags for prebuilt ril db file
     write /data/vendor/radio/prebuilt_db_support 1
     chown radio radio /data/vendor/radio/prebuilt_db_support
@@ -255,10 +260,6 @@ on boot
 
     setrlimit 4 -1 -1
     write /proc/sys/kernel/dmesg_restrict 0
-
-# Set vendor-ril lib path based on Meta version
-on property:vendor.rild.libpath=*
-    setprop rild.libpath ${vendor.rild.libpath}
 
 on property:sys.boot_completed=1
     # Enable ZRAM on boot_complete

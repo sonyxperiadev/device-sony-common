@@ -13,25 +13,30 @@ PRODUCT_PACKAGES += \
 # RIL
 # Interface library needed by odm blobs:
 PRODUCT_PACKAGES += \
-    android.hardware.radio@1.6.vendor \
-    android.hardware.radio.config@1.3.vendor \
-    android.hardware.radio.deprecated@1.0.vendor \
-    android.hardware.radio.config-V1-ndk.vendor \
-    android.hardware.radio.messaging-V1-ndk.vendor \
-    android.hardware.radio.modem-V1-ndk.vendor \
-    android.hardware.radio.network-V1-ndk.vendor \
-    android.hardware.radio.sim-V1-ndk.vendor \
-    android.hardware.radio.voice-V1-ndk.vendor \
-    android.hardware.radio-V1-ndk.vendor
+    android.hardware.radio-V1-ndk.vendor \
+    android.hardware.radio-V3-ndk.vendor \
+    android.hardware.radio.config-V3-ndk.vendor \
+    android.hardware.radio.data-V3-ndk.vendor \
+    android.hardware.radio.messaging-V3-ndk.vendor \
+    android.hardware.radio.modem-V3-ndk.vendor \
+    android.hardware.radio.network-V3-ndk.vendor \
+    android.hardware.radio.sap-V1-ndk.vendor \
+    android.hardware.radio.sim-V3-ndk.vendor \
+    android.hardware.radio.voice-V3-ndk.vendor
+
+# Connectivity Engine (CnE) dependency
+PRODUCT_PACKAGES += \
+    android.hardware.wifi.hostapd-V2-ndk.vendor \
+    android.hardware.wifi.supplicant-V3-ndk.vendor
+
+# Network Interface Configuration Manager (NICM) dependency
+PRODUCT_PACKAGES += \
+    android.system.net.netd-V1-ndk.vendor
 
 # Secure Element
 PRODUCT_PACKAGES += \
     android.hardware.secure_element-service.nxp \
     android.hardware.secure_element@1.2.vendor
-
-# netmgrd
-PRODUCT_PACKAGES += \
-    android.system.net.netd@1.1.vendor
 
 # Audioreach
 PRODUCT_PACKAGES += \

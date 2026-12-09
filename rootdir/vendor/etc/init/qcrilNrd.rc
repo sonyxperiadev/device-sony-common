@@ -1,0 +1,19 @@
+on boot
+    mkdir /dev/socket/qcrild 0750 radio radio
+
+service vendor.qcrilNrd /odm/bin/hw/qcrilNrd
+    class main
+    user radio
+    group radio cache inet misc audio log readproc wakelock
+    capabilities BLOCK_SUSPEND NET_ADMIN NET_RAW
+
+service vendor.qcrilNrd2 /odm/bin/hw/qcrilNrd -c 2
+    class main
+    user radio
+    group radio cache inet misc audio log readproc wakelock
+    capabilities BLOCK_SUSPEND NET_ADMIN NET_RAW
+    disabled
+
+on property:persist.vendor.radio.multisim.config=dsds
+    setprop persist.radio.multisim.config dsds
+    enable vendor.qcrilNrd2

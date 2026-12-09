@@ -22,7 +22,7 @@ user: AID_SYSTEM
 group: AID_SYSTEM
 caps: NET_BIND_SERVICE
 
-[odm/bin/imsdatadaemon]
+[odm/bin/ims-dataservice-daemon]
 mode: 0755
 user: AID_SYSTEM
 group: AID_SYSTEM

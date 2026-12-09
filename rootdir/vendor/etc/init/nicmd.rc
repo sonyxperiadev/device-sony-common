@@ -1,0 +1,16 @@
+on boot
+    # nicmd daemon socket area
+    mkdir /dev/socket/nicmd 0750 radio radio
+
+    # Core socket buffer thresholds, ceiling of technology maximums
+    write /proc/sys/net/core/rmem_max 16777216
+    write /proc/sys/net/core/wmem_max 8388608
+
+on post-fs-data
+    mkdir /data/vendor/nicmd 2750 radio system
+    chmod 2750 /data/vendor/nicmd
+    write /data/vendor/nicmd/nicm_recovery ""
+    chown radio radio /data/vendor/nicmd/nicm_recovery
+
+service vendor.nicmd /odm/bin/nicmd
+    class main
