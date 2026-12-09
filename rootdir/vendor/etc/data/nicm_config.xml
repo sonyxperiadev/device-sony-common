@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<list name="nicm_config">
+  <data name="num_log_files" type="int">4</data>
+  <data name="log_file_size_mb" type="int">2</data>
+</list>

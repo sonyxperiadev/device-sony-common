@@ -123,13 +123,6 @@ prebuilt_etc {
 }
 
 prebuilt_etc {
-    name: "atfwd.rc",
-    src: "vendor/etc/init/atfwd.rc",
-    sub_dir: "init",
-    vendor: true,
-}
-
-prebuilt_etc {
     name: "cnd.rc",
     src: "vendor/etc/init/cnd.rc",
     sub_dir: "init",
@@ -158,8 +151,29 @@ prebuilt_etc {
 }
 
 prebuilt_etc {
-    name: "irsc_util.rc",
-    src: "vendor/etc/init/irsc_util.rc",
+    name: "ims-dataservice-daemon.rc",
+    src: "vendor/etc/init/ims-dataservice-daemon.rc",
+    sub_dir: "init",
+    vendor: true,
+}
+
+prebuilt_etc {
+    name: "nicmd.rc",
+    src: "vendor/etc/init/nicmd.rc",
+    sub_dir: "init",
+    vendor: true,
+}
+
+prebuilt_etc {
+    name: "qms.rc",
+    src: "vendor/etc/init/qms.rc",
+    sub_dir: "init",
+    vendor: true,
+}
+
+prebuilt_etc {
+    name: "embmssl_server.rc",
+    src: "vendor/etc/init/embmssl_server.rc",
     sub_dir: "init",
     vendor: true,
 }
@@ -167,27 +181,6 @@ prebuilt_etc {
 prebuilt_etc {
     name: "imsdaemon.rc",
     src: "vendor/etc/init/imsdaemon.rc",
-    sub_dir: "init",
-    vendor: true,
-}
-
-prebuilt_etc {
-    name: "imsdatadaemon.rc",
-    src: "vendor/etc/init/imsdatadaemon.rc",
-    sub_dir: "init",
-    vendor: true,
-}
-
-prebuilt_etc {
-    name: "imsqmidaemon.rc",
-    src: "vendor/etc/init/imsqmidaemon.rc",
-    sub_dir: "init",
-    vendor: true,
-}
-
-prebuilt_etc {
-    name: "imsrcsd.rc",
-    src: "vendor/etc/init/imsrcsd.rc",
     sub_dir: "init",
     vendor: true,
 }
@@ -230,13 +223,6 @@ prebuilt_etc {
 prebuilt_etc {
     name: "mstatdaemon.rc",
     src: "vendor/etc/init/mstatdaemon.rc",
-    sub_dir: "init",
-    vendor: true,
-}
-
-prebuilt_etc {
-    name: "netmgrd.rc",
-    src: "vendor/etc/init/netmgrd.rc",
     sub_dir: "init",
     vendor: true,
 }
@@ -298,13 +284,6 @@ prebuilt_etc {
 }
 
 prebuilt_etc {
-    name: "dpmQmiMgr.rc",
-    src: "vendor/etc/init/dpmQmiMgr.rc",
-    sub_dir: "init",
-    vendor: true,
-}
-
-prebuilt_etc {
     name: "adpl.rc",
     src: "vendor/etc/init/adpl.rc",
     sub_dir: "init",
@@ -333,15 +312,8 @@ prebuilt_etc {
 }
 
 prebuilt_etc {
-    name: "qcrild.rc",
-    src: "vendor/etc/init/qcrild.rc",
-    sub_dir: "init",
-    vendor: true,
-}
-
-prebuilt_etc {
-    name: "qcrild2.rc",
-    src: "vendor/etc/init/qcrild2.rc",
+    name: "qcrilNrd.rc",
+    src: "vendor/etc/init/qcrilNrd.rc",
     sub_dir: "init",
     vendor: true,
 }

@@ -37,11 +37,12 @@ getuid: 1
 inotify_add_watch: 1
 inotify_init1: 1
 ioctl : 1
+kill: 1
 listen: 1
 lseek: 1
 madvise: 1
-mmap: 1
-mprotect: 1
+mmap: arg2 in ~PROT_EXEC || arg2 in ~PROT_WRITE
+mprotect: arg2 in ~PROT_EXEC || arg2 in ~PROT_WRITE
 mremap: 1
 munmap: 1
 nanosleep: 1
@@ -56,6 +57,7 @@ pselect6: 1
 pwrite64: 1
 read: 1
 readlinkat: 1
+recv: 1
 recvfrom: 1
 recvmsg: 1
 restart_syscall: 1
@@ -66,14 +68,17 @@ rt_sigtimedwait: 1
 rt_tgsigqueueinfo: 1
 sched_getaffinity: 1
 sched_getscheduler: 1
+send: 1
 sendmsg: 1
 sendto: 1
+set_tid_address: 1
 setpriority: 1
 setsockopt: 1
-set_tid_address: 1
+shutdown: 1
 sigaltstack: 1
-socket: 1
+socket: arg0 == AF_UNIX || arg0 == AF_INET || arg0 == AF_QIPCRTR || arg0 == AF_NETLINK
 socketpair: 1
+sysinfo: 1
 tgkill: 1
 timer_create: 1
 timer_delete: 1

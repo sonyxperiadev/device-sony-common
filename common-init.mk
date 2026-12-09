@@ -18,32 +18,30 @@ PRODUCT_PACKAGES += \
     adpl.rc \
     adsprpcd.rc \
     adspstart.rc \
-    atfwd.rc \
     audiopd.rc \
     cdsprpcd.rc \
     cdspstart.rc \
     cnd.rc \
     cnss-daemon.rc \
     dataqti.rc \
+    embmssl_server.rc \
     dpmd.rc \
-    dpmQmiMgr.rc \
     ims_rtp_daemon.rc \
+    ims-dataservice-daemon.rc \
     imsdaemon.rc \
-    imsdatadaemon.rc \
-    imsqmidaemon.rc \
-    imsrcsd.rc \
-    irsc_util.rc \
     mdm_helper.rc \
     mdmmgr.rc \
     mlog_qmi.rc \
     msm_irq.rc \
     mstatdaemon.rc \
-    netmgrd.rc \
+    nicmd.rc \
     pd_mapper.rc \
     per-proxy.rc \
     per-service.rc \
     port-bridge.rc \
+    qcrilNrd.rc \
     qmipriod.rc \
+    qms.rc \
     qrtr.rc \
     qesdk-manager.rc \
     qseecom.rc \
@@ -57,11 +55,6 @@ PRODUCT_PACKAGES += \
     vendor.qti.diag.rc \
     vendor.sensors.qesdk.rc
 
-# RIL
-PRODUCT_PACKAGES += \
-    qcrild.rc \
-    qcrild2.rc
-
 # Common init scripts
 PRODUCT_PACKAGES += \
     init.qcom.dspstart.sh \
@@ -72,15 +65,16 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     vendor.somc.hardware.miscta@1.0-service.rc
 
+# Disable IMS bind mounts until the ODM release
 # IMS/CnE bind-mount - Frameworks and permissions
-PRODUCT_PACKAGES += \
-    bindmount-misc.rc
+#PRODUCT_PACKAGES += \
+#    bindmount-misc.rc
 
 # IMS/CnE bind-mount - APK apps/priv-apps
-ifneq ($(TARGET_USES_ODM_APPS_BINDMOUNT),false)
-PRODUCT_PACKAGES += \
-    bindmount-apps.rc
-endif
+#ifneq ($(TARGET_USES_ODM_APPS_BINDMOUNT),false)
+#PRODUCT_PACKAGES += \
+#    bindmount-apps.rc
+#endif
 
 # DSP service
 ifeq ($(TARGET_USES_DSP_SERVICE),true)

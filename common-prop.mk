@@ -17,10 +17,6 @@ PRODUCT_VENDOR_PROPERTIES += \
     dalvik.vm.dex2oat-threads=2 \
     dalvik.vm.image-dex2oat-threads=4
 
-# Platform specific default properties
-PRODUCT_VENDOR_PROPERTIES += \
-    persist.data.qmi.adb_logmask=0
-
 # configure adb over wifi only on the eng build
 ifneq (,$(filter eng, $(TARGET_BUILD_VARIANT)))
 PRODUCT_VENDOR_PROPERTIES += \
@@ -38,10 +34,8 @@ endif
 
 # System props for the data modules
 PRODUCT_VENDOR_PROPERTIES += \
-    ro.vendor.use_data_netmgrd=true \
     persist.vendor.data.mode=concurrent \
-    persist.data.netmgrd.qos.enable=true \
-    ro.data.large_tcp_window_size=true
+    persist.vendor.data.mutualex.mode=wifipreferred
 
 # Enable Power save functionality for modem
 PRODUCT_VENDOR_PROPERTIES += \
@@ -52,8 +46,7 @@ PRODUCT_VENDOR_PROPERTIES += \
 # DPM: Data Port Mapper, with TCM (TCP Connection Manager)
 # CnE: Connectivity Engine
 PRODUCT_VENDOR_PROPERTIES += \
-    persist.vendor.dpm.feature=1 \
-    persist.vendor.dpm.tcm=1 \
+    persist.vendor.dpm.vndr.feature=11 \
     persist.vendor.cne.feature=1
 
 # IMS
@@ -80,7 +73,9 @@ PRODUCT_VENDOR_PROPERTIES += \
     persist.vendor.radio.enableadvancedscan=true \
     persist.vendor.radio.unicode_op_names=true \
     persist.vendor.radio.sib16_support=1 \
-    persist.vendor.radio.oem_socket=true
+    persist.vendor.radio.oem_socket=true \
+    persist.vendor.radio.custom_ecc=1 \
+    persist.vendor.radio.procedure_bytes=SKIP
 
 # Ringer
 PRODUCT_VENDOR_PROPERTIES += \
@@ -161,20 +156,6 @@ PRODUCT_VENDOR_PROPERTIES += \
 # BT address
 PRODUCT_VENDOR_PROPERTIES += \
     ro.vendor.bt.bdaddr_path=/data/vendor/bluetooth/bluetooth_bdaddr
-
-# RILD
-PRODUCT_VENDOR_PROPERTIES += \
-    vendor.rild.libpath=/odm/lib64/libril-qc-hal-qmi.so \
-    persist.rild.nitz_plmn= \
-    persist.rild.nitz_long_ons_0= \
-    persist.rild.nitz_long_ons_1= \
-    persist.rild.nitz_long_ons_2= \
-    persist.rild.nitz_long_ons_3= \
-    persist.rild.nitz_short_ons_0= \
-    persist.rild.nitz_short_ons_1= \
-    persist.rild.nitz_short_ons_2= \
-    persist.rild.nitz_short_ons_3= \
-    ril.subscription.types=NV,RUIM \
 
 # OpenGLES version
 PRODUCT_VENDOR_PROPERTIES += \
