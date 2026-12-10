@@ -78,9 +78,6 @@ on post-fs-data
     mkdir /dev/socket/wifihal 0770 wifi wifi
     chmod 2770 /dev/socket/wifihal
 
-    mkdir /data/misc/dhcp 0770 dhcp dhcp
-    chown dhcp dhcp /data/misc/dhcp
-
     # Create ipacm log dir
     mkdir /data/vendor/ipa 0770 radio radio
 
@@ -99,41 +96,19 @@ on post-fs-data
     chown radio radio /data/vendor/radio/db_check_done
     chmod 0660 /data/vendor/radio/db_check_done
 
-    # create directory for scd
-    mkdir /dev/socket/scd 0755 system system
-    mkdir /data/scd 0755 system system
-
-    # Create directory for TZ Apps
-    mkdir /data/misc/qsee 0770 system system
-    mkdir /data/fpc 0700 system system
-
     # Create directory for QSEE Secure FS listener
     mkdir /data/vendor/tzstorage 0770 system system
 
-    mkdir /data/persist 0770 system system
-
-    mkdir /data/etc 0775
-    mkdir /data/system 0775 system system
 
     # Create directories for Location services
     mkdir /data/vendor/location 0770 gps gps
     mkdir /data/vendor/location/mq 0770 gps gps
     mkdir /data/vendor/location/xtwifi 0770 gps gps
 
-    # Create directory from IMS services
-    mkdir /data/shared 0755
-    chown system system /data/shared
-
-    # QCOM Legacy camera stack
-    mkdir /data/misc/camera 0770 camera camera
-
     # QCOM camera stack
     mkdir /data/vendor/camera 0770 camera camera
 
     # NFC
-    # Local data and nfcee xml storage
-    mkdir /data/nfc 0770 nfc nfc
-    mkdir /data/nfc/param 0770 nfc nfc
     mkdir /data/vendor/nfc 0770 nfc nfc
 
     # Create directory used by display clients
