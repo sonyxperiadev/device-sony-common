@@ -141,14 +141,6 @@ PRODUCT_VENDOR_PROPERTIES += \
     ro.lmk.use_minfree_levels=true \
     ro.lmk.use_new_strategy=true
 
-# Property to enable user to access Google WFD settings.
-PRODUCT_VENDOR_PROPERTIES += \
-    persist.debug.wfd.enable=0
-
-# Property to choose between virtual/external wfd display
-PRODUCT_VENDOR_PROPERTIES += \
-    persist.sys.wfd.virtual=0
-
 # Wi-Fi interface name
 PRODUCT_VENDOR_PROPERTIES += \
     wifi.interface=wlan0
@@ -202,7 +194,7 @@ PRODUCT_VENDOR_PROPERTIES += \
     vendor.usb.rmnet.inst.name=rmnet \
     vendor.usb.rndis.func.name=gsi
 
-PRODUCT_PROPERTY_OVERRIDES += \
+PRODUCT_VENDOR_PROPERTIES += \
     debug.stagefright.c2inputsurface=-1 \
     media.c2.hal.selection=aidl
 
