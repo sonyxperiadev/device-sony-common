@@ -144,6 +144,9 @@ endif
 DEVICE_MANIFEST_FILE += $(COMMON_PATH)/vintf/venodr.qti.media.c2.xml
 DEVICE_MANIFEST_FILE += $(COMMON_PATH)/vintf/venodr.qti.media.c2audio.xml
 
+# QSEECom
+DEVICE_MANIFEST_FILE += $(COMMON_PATH)/vintf/vendor.qti.hardware.qseecom.xml
+
 # New vendor security patch level: https://r.android.com/660840/
 # Used by newer keymaster binaries
 VENDOR_SECURITY_PATCH := $(PLATFORM_SECURITY_PATCH)

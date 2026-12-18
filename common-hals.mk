@@ -89,6 +89,17 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     android.hardware.gatekeeper@1.0-service
 
+# KeyMint (v1-3) dependencies
+# TODO: Revisit when ODM ready
+PRODUCT_PACKAGES += \
+    android.hardware.keymaster@4.1.vendor \
+    android.hardware.security.keymint-V1-ndk_platform.vendor \
+    android.hardware.security.keymint-V2-ndk.vendor \
+    android.hardware.security.rkp-V3-ndk_platform.vendor \
+    android.hardware.security.sharedsecret-V1-ndk_platform.vendor \
+    android.hardware.security.sharedsecret-V1-ndk.vendor \
+    libkeymaster_messages.vendor
+
 # SPU
 PRODUCT_PACKAGES += \
     android.hardware.authsecret@1.0.vendor
