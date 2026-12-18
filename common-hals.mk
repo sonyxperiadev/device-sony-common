@@ -85,9 +85,10 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     fingerprint-service.sony
 
-# Gatekeeper passthrough service
+# Gatekeeper dependencies
 PRODUCT_PACKAGES += \
-    android.hardware.gatekeeper@1.0-service
+    android.hardware.gatekeeper-V1-ndk.vendor \
+    android.hardware.security.keymint-V3-ndk.vendor
 
 # KeyMint (v1-3) dependencies
 # TODO: Revisit when ODM ready

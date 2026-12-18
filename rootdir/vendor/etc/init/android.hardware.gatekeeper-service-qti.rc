@@ -1,0 +1,4 @@
+service vendor.gatekeeper /odm/bin/hw/android.hardware.gatekeeper-service-qti
+    class early_hal
+    user system
+    group system
