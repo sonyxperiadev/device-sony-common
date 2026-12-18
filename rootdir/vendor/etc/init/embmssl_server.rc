@@ -1,0 +1,7 @@
+service vendor.embmsslServer /odm/bin/embmsslServer
+    class main
+    user radio
+    group radio
+    interface aidl vendor.qti.hardware.embmssl.IEmbms/default
+    oneshot
+    disabled

@@ -1,12 +1,15 @@
 # Create the directories used by DPM subsystem
 on post-fs-data
-    mkdir /data/dpm 0771 system system
-    chown system system /data/dpm
+    mkdir /data/vendor/dpm_vndr 0771 system system
+    chown system system /data/vendor/dpm_vndr
 
-#start dpmd service
-service dpmd /odm/bin/dpmd
+service vendor.dpmd /odm/bin/vendor.dpmd
     class late_start
-    socket dpmd stream 660 root radio
-    socket tcm  stream 660 root inet
-    socket dpmwrapper stream 660 root inet
     group system readproc inet radio wakelock
+    disabled
+
+on property:persist.vendor.dpm.vndr.feature=*
+    start vendor.dpmd
+
+on property:persist.vendor.dpm.vndr.feature=0
+    stop vendor.dpmd

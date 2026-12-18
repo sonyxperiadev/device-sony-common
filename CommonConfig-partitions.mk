@@ -15,9 +15,6 @@
 # Filesystem Config Generator
 TARGET_FS_CONFIG_GEN := $(COMMON_PATH)/config.fs
 
-# Extra symlinks for the root filesystem
-BOARD_ROOT_EXTRA_SYMLINKS += /mnt/vendor/persist:/persist
-
 # Set the block size for flash (multiple of 64 kernel pages)
 BOARD_FLASH_BLOCK_SIZE := $(shell echo $$(($(BOARD_KERNEL_PAGESIZE) * 64)))
 

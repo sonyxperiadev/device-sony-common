@@ -4,3 +4,4 @@ pselect6: 1
 recvfrom: 1
 sendto: 1
 sysinfo: 1
+getdents64: 1
