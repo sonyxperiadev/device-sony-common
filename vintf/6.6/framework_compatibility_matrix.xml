@@ -160,9 +160,9 @@
             <instance>default</instance>
         </interface>
     </hal>
-    <hal format="hidl">
+    <hal format="aidl">
         <name>vendor.qti.hardware.qseecom</name>
-        <version>1.0</version>
+        <version>1</version>
         <interface>
             <name>IQSEECom</name>
             <instance>default</instance>
