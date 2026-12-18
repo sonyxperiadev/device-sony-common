@@ -82,7 +82,15 @@ PRODUCT_PACKAGES += \
     vendor.qti.hardware.dsp@1.0-service.rc
 endif
 
+# KeyMint service
+PRODUCT_PACKAGES += \
+    android.hardware.security.keymint-service-qti.rc
+
 # Media Codec2 service
 PRODUCT_PACKAGES += \
     vendor.qti.media.c2@1.0-service.rc \
     vendor.qti.media.c2audio@1.0-service.rc
+
+# QSEECom service
+PRODUCT_PACKAGES += \
+    vendor.qti.hardware.qseecom@1.0-service.rc

@@ -67,15 +67,15 @@ prebuilt_etc {
 }
 
 prebuilt_etc {
-    name: "vendor.qti.hardware.qseecom@1.0-service.rc",
-    src: "vendor/etc/init/vendor.qti.hardware.qseecom@1.0-service.rc",
+    name: "vendor.qti.diag.rc",
+    src: "vendor/etc/init/vendor.qti.diag.rc",
     sub_dir: "init",
     vendor: true,
 }
 
 prebuilt_etc {
-    name: "vendor.qti.diag.rc",
-    src: "vendor/etc/init/vendor.qti.diag.rc",
+    name: "vendor.qti.hardware.qseecom@1.0-service.rc",
+    src: "vendor/etc/init/vendor.qti.hardware.qseecom@1.0-service.rc",
     sub_dir: "init",
     vendor: true,
 }
