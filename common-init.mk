@@ -82,6 +82,10 @@ PRODUCT_PACKAGES += \
     vendor.qti.hardware.dsp@1.0-service.rc
 endif
 
+# Gatekeeper service
+PRODUCT_PACKAGES += \
+    android.hardware.gatekeeper-service-qti.rc
+
 # KeyMint service
 PRODUCT_PACKAGES += \
     android.hardware.security.keymint-service-qti.rc

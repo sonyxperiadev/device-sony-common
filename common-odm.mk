@@ -261,7 +261,7 @@ PRODUCT_PACKAGES += \
 
 # Gatekeeper
 PRODUCT_PACKAGES += \
-    android.hardware.gatekeeper@1.0-impl-qti
+    android.hardware.gatekeeper-service-qti
 
 # Ril
 PRODUCT_PACKAGES += \
