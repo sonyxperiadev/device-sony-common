@@ -81,6 +81,13 @@ prebuilt_etc {
 }
 
 prebuilt_etc {
+    name: "android.hardware.gatekeeper-service-qti.rc",
+    src: "vendor/etc/init/android.hardware.gatekeeper-service-qti.rc",
+    sub_dir: "init",
+    vendor: true,
+}
+
+prebuilt_etc {
     name: "android.hardware.security.keymint-service-qti.rc",
     src: "vendor/etc/init/android.hardware.security.keymint-service-qti.rc",
     sub_dir: "init",

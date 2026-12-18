@@ -140,6 +140,9 @@ else
 DEVICE_MANIFEST_FILE += $(COMMON_PATH)/vintf/vendor.qti.camera.provider-aidl.xml
 endif
 
+# Gatekeeper
+DEVICE_MANIFEST_FILE += $(COMMON_PATH)/vintf/android.hardware.gatekeeper.xml
+
 # Media Codec2
 DEVICE_MANIFEST_FILE += $(COMMON_PATH)/vintf/venodr.qti.media.c2.xml
 DEVICE_MANIFEST_FILE += $(COMMON_PATH)/vintf/venodr.qti.media.c2audio.xml
