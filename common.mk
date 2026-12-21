@@ -64,7 +64,7 @@ endif
 
 KERNEL_PATH := kernel/sony/msm-$(SOMC_KERNEL_VERSION)
 # Sanitized prebuilt kernel headers
--include $(KERNEL_PATH)/common-headers/KernelHeaders.mk
+include $(KERNEL_PATH)/common-headers/KernelHeaders.mk
 
 # Configure qti-headers auxiliary module via soong so that the correct headers
 # under kernel/sony/msm-X.Y/kernel-headers are chosen
