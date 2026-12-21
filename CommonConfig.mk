@@ -105,6 +105,9 @@ BUILD_KERNEL ?= false
 # SELinux
 include device/sony/sepolicy/sepolicy.mk
 
+# Name of the device specific init and fstab files (ro.hardware)
+$(call soong_config_set,sony,target_device,$(TARGET_DEVICE))
+
 # Device manifest: What HALs the device provides
 DEVICE_MANIFEST_FILE += $(COMMON_PATH)/vintf/$(SOMC_KERNEL_VERSION)/manifest.xml
 # Framework compatibility matrix: What the device(=vendor) expects of the framework(=system)
@@ -164,7 +167,7 @@ TARGET_USES_IMS := true
 
 NEED_AIDL_NDK_PLATFORM_BACKEND := true
 
-BUILD_BROKEN_PLUGIN_VALIDATION := soong-qti_kernel_headers_defaults
+BUILD_BROKEN_PLUGIN_VALIDATION := soong-qti_kernel_headers_defaults soong-sony_plugins
 BUILD_BROKEN_INCORRECT_PARTITION_IMAGES := true
 
 include $(COMMON_PATH)/CommonConfig-partitions.mk
