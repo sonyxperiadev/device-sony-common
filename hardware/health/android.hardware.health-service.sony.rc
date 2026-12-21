@@ -16,5 +16,3 @@ service vendor.charger /vendor/bin/hw/android.hardware.health-service.sony --cha
 on charger && property:vendor.dsp.charger=1
     # Mount filesystems
     mount_all /vendor/etc/fstab.${ro.hardware} --early
-    # Bring ADSP out of reset
-    start vendor.adspstart_sh

@@ -1,9 +1,0 @@
-service vendor.cdspstart_sh /vendor/bin/init.qcom.dspstart.sh cdsp
-    user root
-    group root
-    oneshot
-    disabled
-
-# Start DSP services as soon as partitions are mounted
-on property:vendor.init.earlymount.ready=1
-    start vendor.cdspstart_sh
