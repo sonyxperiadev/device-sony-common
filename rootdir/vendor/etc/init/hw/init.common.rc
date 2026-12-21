@@ -13,8 +13,20 @@
 # limitations under the License.
 
 on early-init
-    mount debugfs debugfs /sys/kernel/debug
-    chmod 0755 /sys/kernel/debug
+    # Set the console loglevel to < KERN_INFO
+    # Set the default message loglevel to KERN_INFO
+    write /proc/sys/kernel/printk "6 6 1 7"
+
+    # Mount tracefs at /sys/kernel/tracing because
+    # CONFIG_DEBUG_FS may be disabled
+    mount tracefs tracefs /sys/kernel/tracing
+    chmod 0755 /sys/kernel/tracing
+
+    chown root system /dev/kmsg
+    chmod 0620 /dev/kmsg
+
+    # Load the firmware through ueventd
+    write /proc/sys/kernel/firmware_config/force_sysfs_fallback 1
 
 on init
     wait /dev/block/platform/soc/${ro.boot.bootdevice}

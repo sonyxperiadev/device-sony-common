@@ -89,6 +89,17 @@ cc_prebuilt_binary {
     },
 }
 
+cc_prebuilt_binary {
+    name: "vendor_modprobe.sh",
+    srcs: ["vendor/bin/vendor_modprobe.sh"],
+    init_rc: ["vendor/etc/init/vendor_modprobe.rc"],
+    vendor: true,
+    check_elf_files: false,
+    strip: {
+        none: true,
+    },
+}
+
 // Init files
 
 prebuilt_etc {

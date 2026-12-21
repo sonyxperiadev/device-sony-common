@@ -64,7 +64,8 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     init.qcom.dspstart.sh \
     init.qcom.ipastart.sh \
-    init.qcom.media.sh
+    init.qcom.media.sh \
+    vendor_modprobe.sh
 
 # modemswitcher
 PRODUCT_PACKAGES += \
