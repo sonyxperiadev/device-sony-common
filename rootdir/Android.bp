@@ -1,3 +1,49 @@
+// Module types whose installed file name depends on TARGET_DEVICE
+// (ro.hardware), which is exported as the sony.target_device Soong config
+// variable from CommonConfig.mk.
+
+soong_config_module_type {
+    name: "sony_device_prebuilt_etc",
+    module_type: "prebuilt_etc",
+    config_namespace: "sony",
+    value_variables: ["target_device"],
+    properties: ["filename"],
+}
+
+// sony_prebuilt: device/sony/common/soong
+soong_config_module_type {
+    name: "sony_device_prebuilt",
+    module_type: "sony_prebuilt",
+    config_namespace: "sony",
+    value_variables: ["target_device"],
+    properties: ["filename"],
+}
+
+// Device init
+
+sony_device_prebuilt_etc {
+    name: "init.sony",
+    src: "vendor/etc/init/hw/init.common.rc",
+    sub_dir: "init/hw",
+    vendor: true,
+    soong_config_variables: {
+        target_device: {
+            filename: "init.%s.rc",
+        },
+    },
+}
+
+sony_device_prebuilt {
+    name: "init.recovery.sony",
+    src: "init.recovery.common.rc",
+    recovery: true,
+    soong_config_variables: {
+        target_device: {
+            filename: "init.recovery.%s.rc",
+        },
+    },
+}
+
 // Scripts
 
 cc_prebuilt_binary {

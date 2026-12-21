@@ -12,6 +12,11 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+# Device init
+PRODUCT_PACKAGES += \
+    init.sony \
+    init.recovery.sony
+
 # Common init services
 PRODUCT_PACKAGES += \
     adb_tcp.rc \

@@ -1,0 +1,12 @@
+bootstrap_go_package {
+    name: "soong-sony_plugins",
+    pkgPath: "device/sony/common/soong",
+    deps: [
+        "soong-android",
+        "soong-etc",
+    ],
+    srcs: [
+        "prebuilt.go",
+    ],
+    pluginFor: ["soong_build"],
+}
