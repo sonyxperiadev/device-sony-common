@@ -1,0 +1,10 @@
+// rfsa libraries: the default DSP search path is /vendor/lib/rfsa/adsp.
+// TODO: Newer platforms will likely require a /vendor/lib64/rfs/dsp symlink
+
+sony_symlinks {
+    name: "rfsa_symlinks",
+    vendor: true,
+    symlinks: [
+        "/odm/lib/rfsa:/vendor/lib/rfsa",
+    ],
+}

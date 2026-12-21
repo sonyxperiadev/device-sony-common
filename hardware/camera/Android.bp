@@ -1,0 +1,9 @@
+// Camera libraries for the CamX framework: 64-bit only, from odm.
+
+sony_symlinks {
+    name: "camera_symlinks",
+    vendor: true,
+    symlinks: [
+        "/odm/lib64/camera:/vendor/lib64/camera",
+    ],
+}

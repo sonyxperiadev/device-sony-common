@@ -1,0 +1,18 @@
+// RIL libraries and database, from odm.
+
+sony_symlinks {
+    name: "radio_symlinks",
+    vendor: true,
+    symlinks: [
+        "/odm/lib64/deviceInfoServiceModuleNr.so:/vendor/lib64/deviceInfoServiceModuleNr.so",
+        "/odm/lib64/libqcrilDataModule.so:/vendor/lib64/libqcrilDataModule.so",
+        "/odm/lib64/libqcrilNrCellInfoModule.so:/vendor/lib64/libqcrilNrCellInfoModule.so",
+        "/odm/lib64/libqcrilNrImsModule.so:/vendor/lib64/libqcrilNrImsModule.so",
+        "/odm/lib64/libqcrilNrPbmModule.so:/vendor/lib64/libqcrilNrPbmModule.so",
+        "/odm/lib64/libqcrilNrSmsModule.so:/vendor/lib64/libqcrilNrSmsModule.so",
+        "/odm/lib64/libqcrilNrSocketModule.so:/vendor/lib64/libqcrilNrSocketModule.so",
+        "/odm/lib64/libqcrilNrVoiceModule.so:/vendor/lib64/libqcrilNrVoiceModule.so",
+        "/odm/lib64/lib-imsqimf.so:/vendor/lib64/lib-imsqimf.so",
+        "/odm/etc/qcril_database:/vendor/etc/qcril_database",
+    ],
+}

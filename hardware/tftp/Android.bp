@@ -1,0 +1,40 @@
+// Remote file system (tftp_server) dirs of the msm subsystems: shared,
+// hlos and readonly firmware dirs, readwrite persist dirs, ramdumps.
+
+sony_symlinks {
+    name: "tftp_symlinks",
+    vendor: true,
+    symlinks: [
+        // ADSP
+        "/data/vendor/tombstones/lpass:/vendor/rfs/msm/adsp/ramdumps",
+        "/mnt/vendor/persist/hlos_rfs/shared:/vendor/rfs/msm/adsp/hlos",
+        "/mnt/vendor/persist/rfs/msm/adsp:/vendor/rfs/msm/adsp/readwrite",
+        "/mnt/vendor/persist/rfs/shared:/vendor/rfs/msm/adsp/shared",
+        "/odm/firmware:/vendor/rfs/msm/adsp/readonly/vendor/firmware",
+        "/vendor/firmware_mnt:/vendor/rfs/msm/adsp/readonly/firmware",
+
+        // CDSP
+        "/data/vendor/tombstones/rfs/cdsp:/vendor/rfs/msm/cdsp/ramdumps",
+        "/mnt/vendor/persist/hlos_rfs/shared:/vendor/rfs/msm/cdsp/hlos",
+        "/mnt/vendor/persist/rfs/msm/cdsp:/vendor/rfs/msm/cdsp/readwrite",
+        "/mnt/vendor/persist/rfs/shared:/vendor/rfs/msm/cdsp/shared",
+        "/odm/firmware:/vendor/rfs/msm/cdsp/readonly/vendor/firmware",
+        "/vendor/firmware_mnt:/vendor/rfs/msm/cdsp/readonly/firmware",
+
+        // MPSS
+        "/data/vendor/tombstones/modem:/vendor/rfs/msm/mpss/ramdumps",
+        "/mnt/vendor/persist/hlos_rfs/shared:/vendor/rfs/msm/mpss/hlos",
+        "/mnt/vendor/persist/rfs/msm/mpss:/vendor/rfs/msm/mpss/readwrite",
+        "/mnt/vendor/persist/rfs/shared:/vendor/rfs/msm/mpss/shared",
+        "/odm/firmware:/vendor/rfs/msm/mpss/readonly/vendor/firmware",
+        "/vendor/firmware_mnt:/vendor/rfs/msm/mpss/readonly/firmware",
+
+        // SLPI
+        "/data/vendor/tombstones/rfs/slpi:/vendor/rfs/msm/slpi/ramdumps",
+        "/mnt/vendor/persist/hlos_rfs/shared:/vendor/rfs/msm/slpi/hlos",
+        "/mnt/vendor/persist/rfs/msm/slpi:/vendor/rfs/msm/slpi/readwrite",
+        "/mnt/vendor/persist/rfs/shared:/vendor/rfs/msm/slpi/shared",
+        "/odm/firmware:/vendor/rfs/msm/slpi/readonly/vendor/firmware",
+        "/vendor/firmware_mnt:/vendor/rfs/msm/slpi/readonly/firmware"
+    ],
+}
