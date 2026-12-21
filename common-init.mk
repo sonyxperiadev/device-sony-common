@@ -53,6 +53,7 @@ PRODUCT_PACKAGES += \
     sensors.rc \
     shsusrd.rc \
     ta_qmi.rc \
+    tad.rc \
     tftp_server.rc \
     usb.rc \
     vendor.qti.diag.rc \
