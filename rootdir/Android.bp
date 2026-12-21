@@ -47,41 +47,20 @@ sony_device_prebuilt {
 // Scripts
 
 cc_prebuilt_binary {
-    name: "rdclean.sh",
-    srcs: ["vendor/bin/rdclean.sh"],
-    init_rc: ["vendor/etc/init/rdclean.rc"],
-    vendor: true,
-    check_elf_files: false,
-    strip: {
-        none: true,
-    },
-}
-
-cc_prebuilt_binary {
-    name: "init.qcom.dspstart.sh",
-    srcs: ["vendor/bin/init.qcom.dspstart.sh"],
-    vendor: true,
-    check_elf_files: false,
-    strip: {
-        none: true,
-    },
-}
-
-cc_prebuilt_binary {
-    name: "init.qcom.ipastart.sh",
-    srcs: ["vendor/bin/init.qcom.ipastart.sh"],
-    init_rc: ["vendor/etc/init/ipastart.rc"],
-    vendor: true,
-    check_elf_files: false,
-    strip: {
-        none: true,
-    },
-}
-
-cc_prebuilt_binary {
     name: "init.qcom.media.sh",
     srcs: ["vendor/bin/init.qcom.media.sh"],
     init_rc: ["vendor/etc/init/init.qcom.media.rc"],
+    vendor: true,
+    check_elf_files: false,
+    strip: {
+        none: true,
+    },
+}
+
+cc_prebuilt_binary {
+    name: "rdclean.sh",
+    srcs: ["vendor/bin/rdclean.sh"],
+    init_rc: ["vendor/etc/init/rdclean.rc"],
     vendor: true,
     check_elf_files: false,
     strip: {
@@ -101,27 +80,6 @@ cc_prebuilt_binary {
 }
 
 // Init files
-
-prebuilt_etc {
-    name: "adspstart.rc",
-    src: "vendor/etc/init/adspstart.rc",
-    sub_dir: "init",
-    vendor: true,
-}
-
-prebuilt_etc {
-    name: "cdspstart.rc",
-    src: "vendor/etc/init/cdspstart.rc",
-    sub_dir: "init",
-    vendor: true,
-}
-
-prebuilt_etc {
-    name: "slpistart.rc",
-    src: "vendor/etc/init/slpistart.rc",
-    sub_dir: "init",
-    vendor: true,
-}
 
 prebuilt_etc {
     name: "vendor.qti.diag.rc",

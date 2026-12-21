@@ -22,10 +22,8 @@ PRODUCT_PACKAGES += \
     adb_tcp.rc \
     adpl.rc \
     adsprpcd.rc \
-    adspstart.rc \
     audiopd.rc \
     cdsprpcd.rc \
-    cdspstart.rc \
     cnd.rc \
     cnss-daemon.rc \
     dataqti.rc \
@@ -62,8 +60,6 @@ PRODUCT_PACKAGES += \
 
 # Common init scripts
 PRODUCT_PACKAGES += \
-    init.qcom.dspstart.sh \
-    init.qcom.ipastart.sh \
     init.qcom.media.sh \
     vendor_modprobe.sh
 
