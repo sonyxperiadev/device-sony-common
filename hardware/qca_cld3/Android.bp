@@ -1,0 +1,9 @@
+// WLAN MAC address of the qca_cld3 driver.
+
+sony_symlinks {
+    name: "qca_cld3_symlinks",
+    vendor: true,
+    symlinks: [
+        "/data/vendor/wifi/wlan_mac.bin:/vendor/firmware/wlan/qca_cld/wlan_mac.bin",
+    ],
+}
