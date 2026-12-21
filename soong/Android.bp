@@ -7,6 +7,7 @@ bootstrap_go_package {
     ],
     srcs: [
         "prebuilt.go",
+        "symlinks.go",
     ],
     pluginFor: ["soong_build"],
 }
