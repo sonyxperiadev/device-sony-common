@@ -33,6 +33,9 @@ ifneq ($(BOARD_USE_ENFORCING_SELINUX),true)
 endif
 #BOARD_KERNEL_CMDLINE += console=ttyMSM0,115200,n8 androidboot.console=ttyMSM0
 
+# Load kernel modules in parallel
+BOARD_BOOTCONFIG += androidboot.load_modules_parallel=true
+
 ifneq ($(BOARD_BOOTCONFIG),)
   BOARD_BOOTCONFIG += androidboot.memcg=1
 else
