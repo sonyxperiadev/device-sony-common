@@ -25,25 +25,17 @@ BOARD_USES_GENERIC_KERNEL_IMAGE := true
 
 # common cmdline parameters
 ifneq ($(BOARD_USE_ENFORCING_SELINUX),true)
-  ifneq ($(BOARD_BOOTCONFIG),)
-    BOARD_BOOTCONFIG += androidboot.selinux=permissive
-  else
-    BOARD_KERNEL_CMDLINE += androidboot.selinux=permissive
-  endif
+BOARD_BOOTCONFIG += androidboot.selinux=permissive
 endif
 #BOARD_KERNEL_CMDLINE += console=ttyMSM0,115200,n8 androidboot.console=ttyMSM0
 
-ifneq ($(BOARD_BOOTCONFIG),)
-  BOARD_BOOTCONFIG += androidboot.memcg=1
-else
-  BOARD_KERNEL_CMDLINE += androidboot.memcg=1
-endif
+# Load kernel modules in parallel
+BOARD_BOOTCONFIG += androidboot.load_modules_parallel=true
+
+BOARD_BOOTCONFIG += androidboot.memcg=1
+
 BOARD_KERNEL_CMDLINE += coherent_pool=8M
 BOARD_KERNEL_CMDLINE += printk.devkmsg=on
-
-TARGET_KERNEL_ARCH := arm64
-TARGET_KERNEL_HEADER_ARCH := arm64
-BOARD_KERNEL_IMAGE_NAME := Image.gz-dtb
 
 # CPU ARCH
 TARGET_ARCH := arm64
@@ -91,19 +83,17 @@ ifeq ($(HOST_OS),linux)
 endif
 WITH_DEXPREOPT_BOOT_IMG_AND_SYSTEM_SERVER_ONLY ?= true
 
-# Build kernel using kernel's Android.mk file.
-# May be overriden by KernelConfig.mk if prebuilt kernel present.
-# Can also be turned off in Customization.mk in case it is desired to use a
-# custom ROM's kernel build system, e.g. LineageOS' or PE's.
-BUILD_KERNEL ?= false
-
--include $(KERNEL_PATH)/common-kernel/KernelConfig.mk
+# Prebuilt kernel, DTBs and kernel modules
+include $(KERNEL_PATH)/common-kernel/KernelConfig.mk
 
 # Include build helpers for QCOM proprietary
 -include vendor/qcom/proprietary/common/build/proprietary-build.mk
 
 # SELinux
 include device/sony/sepolicy/sepolicy.mk
+
+# Name of the device specific init and fstab files (ro.hardware)
+$(call soong_config_set,sony,target_device,$(TARGET_DEVICE))
 
 # Device manifest: What HALs the device provides
 DEVICE_MANIFEST_FILE += $(COMMON_PATH)/vintf/$(SOMC_KERNEL_VERSION)/manifest.xml
@@ -164,7 +154,7 @@ TARGET_USES_IMS := true
 
 NEED_AIDL_NDK_PLATFORM_BACKEND := true
 
-BUILD_BROKEN_PLUGIN_VALIDATION := soong-qti_kernel_headers_defaults
+BUILD_BROKEN_PLUGIN_VALIDATION := soong-qti_kernel_headers_defaults soong-sony_plugins
 BUILD_BROKEN_INCORRECT_PARTITION_IMAGES := true
 
 include $(COMMON_PATH)/CommonConfig-partitions.mk

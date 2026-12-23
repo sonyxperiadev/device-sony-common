@@ -12,15 +12,18 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+# Device init
+PRODUCT_PACKAGES += \
+    init.sony \
+    init.recovery.sony
+
 # Common init services
 PRODUCT_PACKAGES += \
     adb_tcp.rc \
     adpl.rc \
     adsprpcd.rc \
-    adspstart.rc \
     audiopd.rc \
     cdsprpcd.rc \
-    cdspstart.rc \
     cnd.rc \
     cnss-daemon.rc \
     dataqti.rc \
@@ -50,6 +53,7 @@ PRODUCT_PACKAGES += \
     sensors.rc \
     shsusrd.rc \
     ta_qmi.rc \
+    tad.rc \
     tftp_server.rc \
     usb.rc \
     vendor.qti.diag.rc \
@@ -57,9 +61,8 @@ PRODUCT_PACKAGES += \
 
 # Common init scripts
 PRODUCT_PACKAGES += \
-    init.qcom.dspstart.sh \
-    init.qcom.ipastart.sh \
-    init.qcom.media.sh
+    init.qcom.media.sh \
+    vendor_modprobe.sh
 
 # modemswitcher
 PRODUCT_PACKAGES += \

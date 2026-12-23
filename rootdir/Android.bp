@@ -1,4 +1,61 @@
+// Module types whose installed file name depends on TARGET_DEVICE
+// (ro.hardware), which is exported as the sony.target_device Soong config
+// variable from CommonConfig.mk.
+
+soong_config_module_type {
+    name: "sony_device_prebuilt_etc",
+    module_type: "prebuilt_etc",
+    config_namespace: "sony",
+    value_variables: ["target_device"],
+    properties: ["filename"],
+}
+
+// sony_prebuilt: device/sony/common/soong
+soong_config_module_type {
+    name: "sony_device_prebuilt",
+    module_type: "sony_prebuilt",
+    config_namespace: "sony",
+    value_variables: ["target_device"],
+    properties: ["filename"],
+}
+
+// Device init
+
+sony_device_prebuilt_etc {
+    name: "init.sony",
+    src: "vendor/etc/init/hw/init.common.rc",
+    sub_dir: "init/hw",
+    vendor: true,
+    soong_config_variables: {
+        target_device: {
+            filename: "init.%s.rc",
+        },
+    },
+}
+
+sony_device_prebuilt {
+    name: "init.recovery.sony",
+    src: "init.recovery.common.rc",
+    recovery: true,
+    soong_config_variables: {
+        target_device: {
+            filename: "init.recovery.%s.rc",
+        },
+    },
+}
+
 // Scripts
+
+cc_prebuilt_binary {
+    name: "init.qcom.media.sh",
+    srcs: ["vendor/bin/init.qcom.media.sh"],
+    init_rc: ["vendor/etc/init/init.qcom.media.rc"],
+    vendor: true,
+    check_elf_files: false,
+    strip: {
+        none: true,
+    },
+}
 
 cc_prebuilt_binary {
     name: "rdclean.sh",
@@ -12,30 +69,9 @@ cc_prebuilt_binary {
 }
 
 cc_prebuilt_binary {
-    name: "init.qcom.dspstart.sh",
-    srcs: ["vendor/bin/init.qcom.dspstart.sh"],
-    vendor: true,
-    check_elf_files: false,
-    strip: {
-        none: true,
-    },
-}
-
-cc_prebuilt_binary {
-    name: "init.qcom.ipastart.sh",
-    srcs: ["vendor/bin/init.qcom.ipastart.sh"],
-    init_rc: ["vendor/etc/init/ipastart.rc"],
-    vendor: true,
-    check_elf_files: false,
-    strip: {
-        none: true,
-    },
-}
-
-cc_prebuilt_binary {
-    name: "init.qcom.media.sh",
-    srcs: ["vendor/bin/init.qcom.media.sh"],
-    init_rc: ["vendor/etc/init/init.qcom.media.rc"],
+    name: "vendor_modprobe.sh",
+    srcs: ["vendor/bin/vendor_modprobe.sh"],
+    init_rc: ["vendor/etc/init/vendor_modprobe.rc"],
     vendor: true,
     check_elf_files: false,
     strip: {
@@ -44,27 +80,6 @@ cc_prebuilt_binary {
 }
 
 // Init files
-
-prebuilt_etc {
-    name: "adspstart.rc",
-    src: "vendor/etc/init/adspstart.rc",
-    sub_dir: "init",
-    vendor: true,
-}
-
-prebuilt_etc {
-    name: "cdspstart.rc",
-    src: "vendor/etc/init/cdspstart.rc",
-    sub_dir: "init",
-    vendor: true,
-}
-
-prebuilt_etc {
-    name: "slpistart.rc",
-    src: "vendor/etc/init/slpistart.rc",
-    sub_dir: "init",
-    vendor: true,
-}
 
 prebuilt_etc {
     name: "vendor.qti.diag.rc",

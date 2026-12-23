@@ -31,10 +31,6 @@ PRODUCT_SOONG_NAMESPACES += \
     vendor/qcom/opensource/display-intf/$(display_platform) \
     vendor/qcom/opensource/display-commonsys-intf/$(display_platform)
 
-# Build scripts
-SONY_CLEAR_VARS := $(COMMON_PATH)/sony_clear_vars.mk
-SONY_BUILD_SYMLINKS := $(COMMON_PATH)/sony_build_symlinks.mk
-
 # Common Runtime Resource Overlays
 PRODUCT_PACKAGES += \
     CarrierConfigOverlayCommon \
@@ -68,7 +64,7 @@ endif
 
 KERNEL_PATH := kernel/sony/msm-$(SOMC_KERNEL_VERSION)
 # Sanitized prebuilt kernel headers
--include $(KERNEL_PATH)/common-headers/KernelHeaders.mk
+include $(KERNEL_PATH)/common-headers/KernelHeaders.mk
 
 # Configure qti-headers auxiliary module via soong so that the correct headers
 # under kernel/sony/msm-X.Y/kernel-headers are chosen

@@ -27,9 +27,11 @@ BOARD_SUPER_PARTITION_GROUPS := sod_dynamic_partitions
 # Define the list of dynamic partitions for SOD group
 BOARD_SOD_DYNAMIC_PARTITIONS_PARTITION_LIST := \
     system \
+    system_dlkm \
     system_ext \
     product \
-    vendor
+    vendor \
+    vendor_dlkm
 
 ifeq ($(PRODUCT_BUILD_ODM_IMAGE),true)
 BOARD_SOD_DYNAMIC_PARTITIONS_PARTITION_LIST += \
@@ -71,6 +73,10 @@ endif
 BOARD_SYSTEMIMAGE_FILE_SYSTEM_TYPE := ext4
 BOARD_SYSTEMIMAGE_PARTITION_RESERVED_SIZE := 52428800
 
+# Definitions for system_dlkm partition
+TARGET_COPY_OUT_SYSTEM_DLKM := system_dlkm
+BOARD_SYSTEM_DLKMIMAGE_FILE_SYSTEM_TYPE := ext4
+
 # Definitions for system_ext partition
 TARGET_COPY_OUT_SYSTEM_EXT := system_ext
 BOARD_SYSTEM_EXTIMAGE_FILE_SYSTEM_TYPE := ext4
@@ -81,6 +87,10 @@ TARGET_COPY_OUT_VENDOR := vendor
 BOARD_VENDORIMAGE_FILE_SYSTEM_TYPE := ext4
 BOARD_VENDORIMAGE_PARTITION_RESERVED_SIZE := 52428800
 
+# Definitions for vendor_dlkm partition
+TARGET_COPY_OUT_VENDOR_DLKM := vendor_dlkm
+BOARD_VENDOR_DLKMIMAGE_FILE_SYSTEM_TYPE := ext4
+
 # Definitions for product partition
 TARGET_COPY_OUT_PRODUCT := product
 BOARD_PRODUCTIMAGE_FILE_SYSTEM_TYPE := ext4
@@ -89,7 +99,7 @@ BOARD_PRODUCTIMAGE_PARTITION_RESERVED_SIZE := 52428800
 # Definitions for odm partition
 TARGET_COPY_OUT_ODM := odm
 BOARD_ODMIMAGE_FILE_SYSTEM_TYPE := ext4
-BOARD_ODMTIMAGE_PARTITION_RESERVED_SIZE := 52428800
+BOARD_ODMIMAGE_PARTITION_RESERVED_SIZE := 52428800
 
 # Definitions for userdata partition
 TARGET_USERIMAGES_USE_F2FS := true
@@ -104,12 +114,14 @@ AB_OTA_PARTITIONS += \
     boot \
     dtbo \
     system \
+    system_dlkm \
     system_ext \
     product \
     vbmeta \
     vbmeta_system \
     vendor \
-    vendor_boot
+    vendor_boot \
+    vendor_dlkm
 
 ifeq ($(PRODUCT_BUILD_INIT_BOOT_IMAGE),true)
 AB_OTA_PARTITIONS += \
@@ -136,7 +148,7 @@ BOARD_AVB_ENABLE := true
 
 # Enable chained vbmeta for system images
 # https://source.android.com/docs/core/architecture/partitions/generic-boot#chain-vbmeta
-BOARD_AVB_VBMETA_SYSTEM := system system_ext product
+BOARD_AVB_VBMETA_SYSTEM := system system_dlkm system_ext product
 ifeq ($(PRODUCT_BUILD_PVMFW_IMAGE),true)
 BOARD_AVB_VBMETA_SYSTEM += pvmfw
 endif
@@ -159,7 +171,9 @@ BOARD_AVB_INIT_BOOT_ROLLBACK_INDEX_LOCATION := 3
 
 # Define hash algorithm for partitions
 BOARD_AVB_SYSTEM_ADD_HASHTREE_FOOTER_ARGS += --hash_algorithm sha256
+BOARD_AVB_SYSTEM_DLKM_ADD_HASHTREE_FOOTER_ARGS += --hash_algorithm sha256
 BOARD_AVB_SYSTEM_EXT_ADD_HASHTREE_FOOTER_ARGS += --hash_algorithm sha256
 BOARD_AVB_PRODUCT_ADD_HASHTREE_FOOTER_ARGS += --hash_algorithm sha256
 BOARD_AVB_VENDOR_ADD_HASHTREE_FOOTER_ARGS += --hash_algorithm sha256
+BOARD_AVB_VENDOR_DLKM_ADD_HASHTREE_FOOTER_ARGS += --hash_algorithm sha256
 BOARD_AVB_ODM_ADD_HASHTREE_FOOTER_ARGS += --hash_algorithm sha256
